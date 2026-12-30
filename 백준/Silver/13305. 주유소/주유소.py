@@ -5,15 +5,17 @@ n = int(input())
 distance = list(map(int, input().split()))
 costs = list(map(int, input().split()))
 
-m = len(distance)
+cost = 0
+cur_cost = costs[0]
+min_cost = min(costs)
 
-total_distance = sum(distance)
-min_cost = costs[0] * total_distance
-acc_cost = 0
-for i in range(m):
-    total_distance -= distance[i]
-    acc_cost += distance[i] * costs[i]
-    new_cost = acc_cost + (total_distance * costs[i+1])
-    min_cost = min(min_cost, new_cost)
-    
-print(min_cost)
+for i in range(n-1):
+    cost += cur_cost * distance[i]
+    next_cost = i+1
+
+    if i == n-1: break
+
+    if costs[next_cost] < cur_cost and cur_cost != min_cost:
+            cur_cost = costs[next_cost]
+
+print(cost)
