@@ -32,7 +32,7 @@ init = find(plan[0]-1)
 
 answer = "YES"
 for i in plan[1:]:
-    if init != find(i-1):
+    if init != find(link[i-1]):
         answer = "NO"
         break
 
